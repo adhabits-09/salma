@@ -392,7 +392,7 @@ footer .d{max-width:660px;margin:18px auto 0;font-size:.76rem;line-height:1.7;co
       <h2 class="title rv" style="--d:.08s">What happens <span class="gt">next?</span></h2>
     </div>
     <div class="jr" id="jr"><div class="fill" id="jfill"></div>
-      <div class="js1 rv"><div class="n">1</div><h3>Share your details</h3><p>Fill the short form with your name, number, age and profession. It takes less than a minute.</p></div>
+      <div class="js1 rv"><div class="n">1</div><h3>Share your details</h3><p>Fill the short form with your name, age and profession. It takes less than a minute.</p></div>
       <div class="js1 rv"><div class="n">2</div><h3>Connect on WhatsApp</h3><p>WhatsApp opens with your details, so you can talk to the team directly.</p></div>
       <div class="js1 rv"><div class="n">3</div><h3>Get your roadmap</h3><p>No jargon, no confusion. A clear starting point matched to where you are.</p></div>
       <div class="js1 rv"><div class="n">4</div><h3>Learn with support</h3><p>Practise step by step, at your pace, with live learning meetings and a supportive women-only community.</p></div>
@@ -553,7 +553,6 @@ footer .d{max-width:660px;margin:18px auto 0;font-size:.76rem;line-height:1.7;co
     <form id="form" novalidate>
       <input type="hidden" id="src">
       <div class="f"><label>Full name</label><input id="i_name" type="text" placeholder="Your name" autocomplete="name"><div class="er">Please enter your name</div></div>
-      <div class="f"><label>WhatsApp number</label><input id="i_phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel"><div class="er">Enter a valid 10-digit number</div></div>
       <div class="row">
         <div class="f"><label>Age</label><input id="i_age" type="number" min="18" max="65" placeholder="Age"><div class="er">Age 18–65</div></div>
         <div class="f"><label>Profession</label><select id="i_prof"><option value="">Select</option><option>Student</option><option>Housewife</option><option>Working Professional</option><option>Other</option></select><div class="er">Select one</div></div>
@@ -576,7 +575,7 @@ footer .d{max-width:660px;margin:18px auto 0;font-size:.76rem;line-height:1.7;co
   <p style="font-size:.8rem">Last updated: December 2026</p>
   <p>Your privacy matters to us. This policy explains what information this website collects and how it is used.</p>
   <h4>1. Information we collect</h4>
-  <p>When you fill in our form: your name, phone number, age and profession.</p>
+  <p>When you fill in our form: your name, age and profession.</p>
   <h4>2. Why we collect it</h4>
   <p>To contact you on WhatsApp and share details about our program.</p>
   <h4>3. Where your information goes</h4>
@@ -688,11 +687,11 @@ function bad(id,b){document.getElementById(id).closest('.f').classList.toggle('b
 /* Submit -> Google Sheet + Pixel (Contact) + WhatsApp */
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  const name=$('#i_name').value.trim(),phone=$('#i_phone').value.replace(/\D/g,''),age=$('#i_age').value,prof=$('#i_prof').value,source=src.value||'Website';
-  const ok=[bad('i_name',name.length<2),bad('i_phone',!/^[6-9]\d{9}$/.test(phone)),bad('i_age',!age||age<18||age>65),bad('i_prof',!prof)].every(Boolean);
+  const name=$('#i_name').value.trim(),age=$('#i_age').value,prof=$('#i_prof').value,source=src.value||'Website';
+  const ok=[bad('i_name',name.length<2),bad('i_age',!age||age<18||age>65),bad('i_prof',!prof)].every(Boolean);
   if(!ok)return;
   trackContact();
-  const msg=encodeURIComponent("Hello Salma Ma'am! 👋\n\nI'd like to join your women's skill community. Here are my details:\n\nName: "+name+"\nPhone: "+phone+"\nAge: "+age+"\nProfession: "+prof+"\n\nPlease share the next steps. Thank you!");
+  const msg=encodeURIComponent("Hello Salma Ma'am! 👋\n\nI'd like to join your women's skill community. Here are my details:\n\nName: "+name+"\nAge: "+age+"\nProfession: "+prof+"\n\nPlease share the next steps. Thank you!");
   const link='https://wa.me/'+WA_NUMBER+'?text='+msg;
   window.open(link,'_blank');
   $('#waBtn').href=link;
